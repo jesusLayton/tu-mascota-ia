@@ -239,8 +239,8 @@ Mascota.agregarFuncion({
 
     // ── Recuerdos elegidos por la persona ───────────────────────────────────
     const vistaMemoria = crear("section", { className: "memoria" });
-    const tituloMemoria = crear("h3", { textContent: "🧠 Memoria de B34N" });
-    const ayudaMemoria = crear("p", { className: "nota", textContent: "Guarda datos útiles sobre tus proyectos, preferencias y objetivos. B34N los tendrá en cuenta al conversar." });
+    const tituloMemoria = crear("h3", { textContent: `🧠 Memoria de ${M.nombre}` });
+    const ayudaMemoria = crear("p", { className: "nota", textContent: `Guarda datos útiles sobre tus proyectos, preferencias y objetivos. ${M.nombre} los tendrá en cuenta al conversar.` });
     const formMemoria = crear("form", { className: "fila" });
     const entradaMemoria = crear("input", { type: "text", placeholder: "Ej.: Estoy trabajando en el proyecto X…", maxLength: 300 });
     entradaMemoria.setAttribute("aria-label", "Nuevo recuerdo");
@@ -348,7 +348,8 @@ Mascota.agregarFuncion({
       M.guardar("recuerdos", recuerdos);
       entradaMemoria.value = "";
       pintarRecuerdos();
-      M.decir("¡Recuerdo archivado! ¡La ciencia no olvida!");
+      M.decir("¡Lo guardé en mi memoria!");
+      M.reaccionar("feliz", 1500);
     });
 
     vaciarMemoriaB.addEventListener("click", () => {
